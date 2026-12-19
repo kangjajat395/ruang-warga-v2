@@ -36,6 +36,12 @@ import {
   Moon,
   Sun,
   Award,
+  FileText,
+  Printer,
+  ClipboardCheck,
+  TrendingUp,
+  TrendingDown,
+  BarChart3,
 } from 'lucide-react';
 
 // --- DATA AWAL CONTOH (SEED DATA) ---
@@ -378,6 +384,125 @@ const INITIAL_PENGURUS = [
   },
 ];
 
+const INITIAL_SURAT = [
+  {
+    id: 'srt-1',
+    nomorSurat: '001/RW09/XII/2026',
+    nama: 'Budi Santoso',
+    nik: '3372011205850001',
+    tempatTglLahir: 'Surakarta, 12 Mei 1985',
+    jenisKelamin: 'Laki-laki',
+    alamat: 'Jl. Melati No. 12, RT 01 / RW 09',
+    keperluan: 'Pengurusan Perpanjangan KTP',
+    rt: '01',
+    status: 'disetujui',
+    createdAt: Date.now() - 86400000 * 2,
+  },
+  {
+    id: 'srt-2',
+    nomorSurat: '002/RW09/XII/2026',
+    nama: 'Dewi Lestari',
+    nik: '3372016204990005',
+    tempatTglLahir: 'Yogyakarta, 22 April 1999',
+    jenisKelamin: 'Perempuan',
+    alamat: 'Kos Melati No. 4, RT 01 / RW 09',
+    keperluan: 'Surat Keterangan Domisili',
+    rt: '01',
+    status: 'menunggu',
+    createdAt: Date.now() - 86400000 * 1,
+  },
+];
+
+const INITIAL_ABSENSI_RONDA = [
+  {
+    id: 'abs-1',
+    tanggal: '2026-12-14',
+    hari: 'Senin',
+    rt: '01',
+    pos: 'Pos Kamling Utama RT 01',
+    nama: 'Budi Santoso',
+    status: 'Hadir',
+    catatan: 'Situasi aman terkendali',
+  },
+  {
+    id: 'abs-2',
+    tanggal: '2026-12-14',
+    hari: 'Senin',
+    rt: '01',
+    pos: 'Pos Kamling Utama RT 01',
+    nama: 'Ahmad Fauzi',
+    status: 'Hadir',
+    catatan: 'Patroli blok A & B',
+  },
+  {
+    id: 'abs-3',
+    tanggal: '2026-12-15',
+    hari: 'Selasa',
+    rt: '02',
+    pos: 'Pos Ronda Blok B RT 02',
+    nama: 'Agus Pratama',
+    status: 'Izin',
+    catatan: 'Ada acara keluarga',
+  },
+];
+
+const INITIAL_KEUANGAN = [
+  {
+    id: 'keu-1',
+    tanggal: '2026-10-05',
+    bulan: 'Okt 2026',
+    jenis: 'masuk',
+    kategori: 'Iuran Kas RT',
+    keterangan: 'Setoran kolektif RT 01, 02, 03',
+    nominal: 4200000,
+  },
+  {
+    id: 'keu-2',
+    tanggal: '2026-10-18',
+    bulan: 'Okt 2026',
+    jenis: 'keluar',
+    kategori: 'Kebersihan & Sampah',
+    keterangan: 'Honor petugas kebersihan Oktober',
+    nominal: 1500000,
+  },
+  {
+    id: 'keu-3',
+    tanggal: '2026-11-06',
+    bulan: 'Nov 2026',
+    jenis: 'masuk',
+    kategori: 'Iuran Kas RT',
+    keterangan: 'Setoran kolektif RT 01, 02, 03',
+    nominal: 4350000,
+  },
+  {
+    id: 'keu-4',
+    tanggal: '2026-11-20',
+    bulan: 'Nov 2026',
+    jenis: 'keluar',
+    kategori: 'Perbaikan Fasilitas',
+    keterangan: 'Ganti lampu jalan Gang Melati & cat pos ronda',
+    nominal: 2100000,
+  },
+  {
+    id: 'keu-5',
+    tanggal: '2026-12-08',
+    bulan: 'Des 2026',
+    jenis: 'masuk',
+    kategori: 'Iuran Kas RT',
+    keterangan: 'Setoran kas & keamanan Desember',
+    nominal: 4500000,
+  },
+  {
+    id: 'keu-6',
+    tanggal: '2026-12-12',
+    bulan: 'Des 2026',
+    jenis: 'keluar',
+    kategori: 'Kegiatan Warga',
+    keterangan: 'Konsumsi kerja bakti & perlengkapan kebersihan',
+    nominal: 1250000,
+  },
+];
+
 // --- HELPER STORAGE & FORMAT ---
 function loadStorage(key, fallback) {
   try {
@@ -481,6 +606,15 @@ export default function App() {
   const [pengurusList, setPengurusList] = useState(() =>
     loadStorage('rw_v2_pengurus', INITIAL_PENGURUS)
   );
+  const [suratList, setSuratList] = useState(() =>
+    loadStorage('rw_v2_surat', INITIAL_SURAT)
+  );
+  const [absensiRonda, setAbsensiRonda] = useState(() =>
+    loadStorage('rw_v2_absensi_ronda', INITIAL_ABSENSI_RONDA)
+  );
+  const [keuanganList, setKeuanganList] = useState(() =>
+    loadStorage('rw_v2_keuangan', INITIAL_KEUANGAN)
+  );
 
   // Simpan otomatis ke localStorage
   useEffect(() => {
@@ -522,6 +656,18 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('rw_v2_pengurus', JSON.stringify(pengurusList));
   }, [pengurusList]);
+
+  useEffect(() => {
+    localStorage.setItem('rw_v2_surat', JSON.stringify(suratList));
+  }, [suratList]);
+
+  useEffect(() => {
+    localStorage.setItem('rw_v2_absensi_ronda', JSON.stringify(absensiRonda));
+  }, [absensiRonda]);
+
+  useEffect(() => {
+    localStorage.setItem('rw_v2_keuangan', JSON.stringify(keuanganList));
+  }, [keuanganList]);
 
   useEffect(() => {
     localStorage.setItem('rw_v2_theme', JSON.stringify(theme));
@@ -571,6 +717,9 @@ export default function App() {
     setMapLocations(INITIAL_MAP_LOCATIONS);
     setRondaList(INITIAL_RONDA);
     setPengurusList(INITIAL_PENGURUS);
+    setSuratList(INITIAL_SURAT);
+    setAbsensiRonda(INITIAL_ABSENSI_RONDA);
+    setKeuanganList(INITIAL_KEUANGAN);
   };
 
   if (!currentUser) {
@@ -597,8 +746,10 @@ export default function App() {
       count: complaints.filter((c) => c.status !== 'selesai').length,
     },
     { id: 'setoran', label: 'Setoran RT', icon: Wallet, count: setoranList.length },
+    { id: 'keuangan', label: 'Laporan Kas', icon: BarChart3, count: keuanganList.length },
+    { id: 'surat', label: 'Surat Pengantar', icon: FileText, count: suratList.length },
     { id: 'warga', label: 'Data Warga', icon: Users, count: citizens.length },
-    { id: 'ronda', label: 'Jadwal Ronda', icon: Moon, count: rondaList.length },
+    { id: 'ronda', label: 'Jadwal & Absen', icon: ClipboardCheck, count: rondaList.length },
     { id: 'pengurus', label: 'Pengurus RW/RT', icon: Award, count: pengurusList.length },
     { id: 'peta', label: 'Peta RW', icon: Map, count: mapLocations.length },
     { id: 'pengaturan', label: 'Pengaturan', icon: Settings, count: null },
@@ -787,6 +938,32 @@ export default function App() {
             />
           )}
 
+          {activeTab === 'keuangan' && (
+            <KeuanganView
+              user={currentUser}
+              items={keuanganList}
+              settings={settings}
+              onAdd={(item) => setKeuanganList((prev) => [item, ...prev])}
+              onDelete={(id) => setKeuanganList((prev) => prev.filter((k) => k.id !== id))}
+            />
+          )}
+
+          {activeTab === 'surat' && (
+            <SuratPengantarView
+              user={currentUser}
+              items={suratList}
+              settings={settings}
+              pengurusList={pengurusList}
+              onAdd={(item) => setSuratList((prev) => [item, ...prev])}
+              onUpdateStatus={(id, status) =>
+                setSuratList((prev) =>
+                  prev.map((s) => (s.id === id ? { ...s, status } : s))
+                )
+              }
+              onDelete={(id) => setSuratList((prev) => prev.filter((s) => s.id !== id))}
+            />
+          )}
+
           {activeTab === 'warga' && (
             <DataWargaView
               user={currentUser}
@@ -804,8 +981,11 @@ export default function App() {
             <JadwalRondaView
               user={currentUser}
               items={rondaList}
+              absensi={absensiRonda}
               onAdd={(item) => setRondaList((prev) => [item, ...prev])}
               onDelete={(id) => setRondaList((prev) => prev.filter((r) => r.id !== id))}
+              onAddAbsensi={(abs) => setAbsensiRonda((prev) => [abs, ...prev])}
+              onDeleteAbsensi={(id) => setAbsensiRonda((prev) => prev.filter((a) => a.id !== id))}
             />
           )}
 
@@ -1502,12 +1682,11 @@ function DataWargaView({ user, items, settings, onAdd, onUpdate, onDelete }) {
   const [search, setSearch] = useState('');
   const [filterRT, setFilterRT] = useState('semua');
   const [filterStatus, setFilterStatus] = useState('semua');
-
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState(EMPTY_CITIZEN_FORM);
-  const [detailItem, setDetailItem] = useState(null);
   const [formError, setFormError] = useState('');
+  const [detailItem, setDetailItem] = useState(null);
 
   const isAdmin = user.role === 'admin';
   const shouldMask = !isAdmin && (settings?.maskNikForWarga ?? true);
@@ -2238,27 +2417,18 @@ function MapView({ user, settings, locations, onAdd, onDelete }) {
         <div>
           <h2 className="text-2xl font-bold text-slate-900">Peta Wilayah {settings.rwName}</h2>
           <p className="text-sm text-slate-500 mt-1">
-            Titik lokasi fasilitas umum, pos ronda, dan tempat ibadah sekitar {settings.kelurahan}.
+            Lokasi fasilitas umum, pos kamling, dan tempat ibadah di lingkungan {settings.kelurahan}.
           </p>
         </div>
-        <div className="flex gap-2">
-          <a
-            href={`https://www.google.com/maps?q=${activeLat},${activeLng}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-sm font-semibold transition-colors"
+        {isAdmin && (
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
           >
-            <ExternalLink className="w-4 h-4" /> Buka Google Maps
-          </a>
-          {isAdmin && (
-            <button
-              onClick={() => setShowForm(!showForm)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
-            >
-              <Plus className="w-4 h-4" /> {showForm ? 'Tutup Form' : 'Tambah Titik'}
-            </button>
-          )}
-        </div>
+            <Plus className="w-4 h-4" />
+            {showForm ? 'Tutup Form' : 'Tambah Titik Lokasi'}
+          </button>
+        )}
       </div>
 
       {isAdmin && showForm && (
@@ -2266,32 +2436,28 @@ function MapView({ user, settings, locations, onAdd, onDelete }) {
           onSubmit={handleAdd}
           className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-3.5"
         >
-          <h3 className="md:col-span-2 font-semibold text-sm text-slate-800">
-            Tambah Titik Lokasi Baru
-          </h3>
           <input
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Nama lokasi (contoh: Posyandu Melati)"
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            placeholder="Nama Lokasi"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white"
           >
             <option value="Fasilitas Umum">Fasilitas Umum</option>
             <option value="Keamanan">Keamanan</option>
             <option value="Ibadah">Ibadah</option>
-            <option value="Kesehatan">Kesehatan</option>
           </select>
           <input
             required
             value={rt}
             onChange={(e) => setRt(e.target.value.replace(/\D/g, '').slice(0, 2))}
-            placeholder="Nomor RT (01)"
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            placeholder="RT (01)"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm"
           />
           <div className="grid grid-cols-2 gap-2">
             <input
@@ -2301,7 +2467,7 @@ function MapView({ user, settings, locations, onAdd, onDelete }) {
               value={lat}
               onChange={(e) => setLat(e.target.value)}
               placeholder="Latitude"
-              className="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
             />
             <input
               required
@@ -2310,113 +2476,454 @@ function MapView({ user, settings, locations, onAdd, onDelete }) {
               value={lng}
               onChange={(e) => setLng(e.target.value)}
               placeholder="Longitude"
-              className="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
             />
           </div>
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Keterangan singkat lokasi..."
-            className="md:col-span-2 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            placeholder="Keterangan singkat..."
+            className="md:col-span-2 border border-slate-300 rounded-xl px-3.5 py-2 text-sm"
           />
           <div className="md:col-span-2 flex justify-end">
             <button
               type="submit"
               className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold"
             >
-              Simpan Titik Lokasi
+              Simpan Lokasi
             </button>
           </div>
         </form>
       )}
 
-      {/* Peta Interaktif OpenStreetMap */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="w-full h-[340px] sm:h-[420px] bg-slate-100 relative">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
           <iframe
-            title="Peta Wilayah RW"
+            title="Peta RW"
             src={mapUrl}
-            className="w-full h-full border-0"
+            className="w-full h-[380px] border-0"
             loading="lazy"
           />
         </div>
-        {selectedLoc && (
-          <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-semibold text-emerald-700 uppercase">
-                Titik Terpilih • {selectedLoc.category} • RT {selectedLoc.rt}
-              </p>
-              <p className="font-bold text-slate-900">{selectedLoc.name}</p>
-            </div>
-            <p className="text-xs font-mono text-slate-500">
-              {selectedLoc.lat.toFixed(5)}, {selectedLoc.lng.toFixed(5)}
-            </p>
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div className="flex flex-wrap gap-1.5">
+            {['semua', 'Fasilitas Umum', 'Keamanan', 'Ibadah'].map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilterCat(cat)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                  filterCat === cat
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-slate-50 text-slate-600 border-slate-200'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
-
-      {/* Filter & Daftar Titik Lokasi */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap gap-2">
-          {['semua', 'Fasilitas Umum', 'Keamanan', 'Ibadah', 'Kesehatan'].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilterCat(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize transition-colors border ${
-                filterCat === cat
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {filteredLocations.map((loc) => {
-            const isSelected = selectedLoc?.id === loc.id;
-            return (
+          <div className="space-y-2 max-h-[300px] overflow-y-auto">
+            {filteredLocations.map((loc) => (
               <div
                 key={loc.id}
                 onClick={() => setSelectedLoc(loc)}
-                className={`p-4 rounded-2xl border cursor-pointer transition-all ${
-                  isSelected
-                    ? 'bg-emerald-50/70 border-emerald-500 shadow-sm'
-                    : 'bg-white border-slate-200 hover:border-emerald-300'
+                className={`p-3 rounded-xl border cursor-pointer transition-colors ${
+                  selectedLoc?.id === loc.id
+                    ? 'bg-emerald-50 border-emerald-300'
+                    : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
-                    <MapPin className="w-3 h-3 text-emerald-600" /> {loc.category}
-                  </span>
+                <div className="flex justify-between items-start gap-2">
+                  <p className="font-semibold text-sm text-slate-900">{loc.name}</p>
                   {isAdmin && (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         onDelete(loc.id);
-                        if (selectedLoc?.id === loc.id) setSelectedLoc(null);
                       }}
-                      className="p-1 text-slate-400 hover:text-red-600 rounded-lg"
-                      title="Hapus titik"
+                      className="text-slate-400 hover:text-red-600"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   )}
                 </div>
-                <h4 className="font-bold text-slate-900 mt-2">{loc.name}</h4>
-                <p className="text-xs text-slate-600 mt-1 line-clamp-2">{loc.description}</p>
-                <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200/70 text-[11px] text-slate-500">
-                  <span>RT {loc.rt}</span>
-                  <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
-                    <Navigation className="w-3 h-3" /> Fokus Peta
-                  </span>
-                </div>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {loc.category} • RT {loc.rt}
+                </p>
+                {loc.description && (
+                  <p className="text-xs text-slate-600 mt-1">{loc.description}</p>
+                )}
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// --- HALAMAN JADWAL & ABSENSI RONDA MALAM ---
+const HARI_OPTIONS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+
+function JadwalRondaView({ user, items, absensi = [], onAdd, onDelete, onAddAbsensi, onDeleteAbsensi }) {
+  const [subTab, setSubTab] = useState('jadwal');
+  const [filterHari, setFilterHari] = useState('semua');
+  const [showForm, setShowForm] = useState(false);
+
+  const [hari, setHari] = useState('Senin');
+  const [rt, setRt] = useState('01');
+  const [pos, setPos] = useState('');
+  const [koordinator, setKoordinator] = useState('');
+  const [anggota, setAnggota] = useState('');
+  const [jam, setJam] = useState('22:00 - 04:00 WIB');
+
+  // Form Absensi Ronda
+  const [absTanggal, setAbsTanggal] = useState(new Date().toISOString().slice(0, 10));
+  const [absNama, setAbsNama] = useState(user.name || '');
+  const [absRt, setAbsRt] = useState(user.rt === '00' ? '01' : user.rt || '01');
+  const [absPos, setAbsPos] = useState('Pos Kamling Utama RT 01');
+  const [absStatus, setAbsStatus] = useState('Hadir');
+  const [absCatatan, setAbsCatatan] = useState('');
+
+  const isAdmin = user.role === 'admin';
+
+  const filtered = useMemo(() => {
+    if (filterHari === 'semua') return items;
+    return items.filter((i) => i.hari === filterHari);
+  }, [items, filterHari]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!pos.trim() || !koordinator.trim()) return;
+    onAdd({
+      id: `rnd-${Date.now()}`,
+      hari,
+      rt: rt.padStart(2, '0'),
+      pos: pos.trim(),
+      koordinator: koordinator.trim(),
+      anggota: anggota.trim(),
+      jam: jam.trim() || '22:00 - 04:00 WIB',
+    });
+    setPos('');
+    setKoordinator('');
+    setAnggota('');
+    setShowForm(false);
+  };
+
+  const handleAbsenSubmit = (e) => {
+    e.preventDefault();
+    if (!absNama.trim()) return;
+    const d = new Date(absTanggal + 'T00:00:00');
+    const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][d.getDay()] || 'Senin';
+    onAddAbsensi({
+      id: `abs-${Date.now()}`,
+      tanggal: absTanggal,
+      hari: namaHari,
+      rt: absRt.padStart(2, '0'),
+      pos: absPos.trim(),
+      nama: absNama.trim(),
+      status: absStatus,
+      catatan: absCatatan.trim() || '-',
+    });
+    setAbsCatatan('');
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900">Jadwal & Absensi Ronda</h2>
+          <p className="text-sm text-slate-500 mt-1">
+            Daftar petugas jaga keamanan lingkungan dan rekap kehadiran ronda malam.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex bg-slate-200/70 p-1 rounded-xl">
+            <button
+              onClick={() => setSubTab('jadwal')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                subTab === 'jadwal' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+              }`}
+            >
+              Jadwal Ronda
+            </button>
+            <button
+              onClick={() => setSubTab('absensi')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                subTab === 'absensi' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+              }`}
+            >
+              Absensi ({absensi.length})
+            </button>
+          </div>
+          {isAdmin && subTab === 'jadwal' && (
+            <button
+              onClick={() => setShowForm(!showForm)}
+              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              {showForm ? 'Tutup Form' : 'Tambah Jadwal'}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {subTab === 'absensi' ? (
+        <div className="space-y-5">
+          <form
+            onSubmit={handleAbsenSubmit}
+            className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"
+          >
+            <h3 className="md:col-span-2 lg:col-span-3 font-semibold text-sm text-slate-800">
+              Catat Kehadiran Ronda Malam
+            </h3>
+            <input
+              type="date"
+              required
+              value={absTanggal}
+              onChange={(e) => setAbsTanggal(e.target.value)}
+              className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <input
+              required
+              value={absNama}
+              onChange={(e) => setAbsNama(e.target.value)}
+              placeholder="Nama petugas ronda"
+              className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <input
+              required
+              value={absRt}
+              onChange={(e) => setAbsRt(e.target.value.replace(/\D/g, '').slice(0, 2))}
+              placeholder="RT (01)"
+              className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <input
+              required
+              value={absPos}
+              onChange={(e) => setAbsPos(e.target.value)}
+              placeholder="Nama pos kamling"
+              className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <select
+              value={absStatus}
+              onChange={(e) => setAbsStatus(e.target.value)}
+              className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <option value="Hadir">Hadir</option>
+              <option value="Izin">Izin</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+            <input
+              value={absCatatan}
+              onChange={(e) => setAbsCatatan(e.target.value)}
+              placeholder="Catatan (opsional)"
+              className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+            <div className="md:col-span-2 lg:col-span-3 flex justify-end">
+              <button
+                type="submit"
+                className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold"
+              >
+                Simpan Absensi
+              </button>
+            </div>
+          </form>
+
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Tanggal</th>
+                    <th className="px-4 py-3 font-semibold">Nama Petugas</th>
+                    <th className="px-4 py-3 font-semibold">Pos / RT</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold">Catatan</th>
+                    {isAdmin && <th className="px-4 py-3 font-semibold text-center">Aksi</th>}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {absensi.length === 0 && (
+                    <tr>
+                      <td colSpan={isAdmin ? 6 : 5} className="px-4 py-8 text-center text-slate-500">
+                        Belum ada data absensi ronda.
+                      </td>
+                    </tr>
+                  )}
+                  {absensi.map((a) => (
+                    <tr key={a.id} className="hover:bg-slate-50/80">
+                      <td className="px-4 py-3 whitespace-nowrap text-xs">
+                        <p className="font-semibold text-slate-800">{a.tanggal}</p>
+                        <p className="text-slate-500">{a.hari}</p>
+                      </td>
+                      <td className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">
+                        {a.nama}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap text-xs">
+                        <p className="text-slate-800">{a.pos}</p>
+                        <p className="text-slate-500">RT {a.rt}</p>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <span
+                          className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
+                            a.status === 'Hadir'
+                              ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                              : a.status === 'Izin'
+                              ? 'bg-amber-100 text-amber-800 border-amber-200'
+                              : 'bg-red-100 text-red-800 border-red-200'
+                          }`}
+                        >
+                          {a.status}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-xs text-slate-600">{a.catatan}</td>
+                      {isAdmin && (
+                        <td className="px-4 py-3 text-center">
+                          <button
+                            onClick={() => onDeleteAbsensi(a.id)}
+                            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          {isAdmin && showForm && (
+            <form
+              onSubmit={handleSubmit}
+              className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-3.5"
+            >
+              <h3 className="md:col-span-2 font-semibold text-sm text-slate-800">
+                Tambah Jadwal Ronda Baru (Admin)
+              </h3>
+              <select
+                value={hari}
+                onChange={(e) => setHari(e.target.value)}
+                className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              >
+                {HARI_OPTIONS.map((h) => (
+                  <option key={h} value={h}>
+                    {h}
+                  </option>
+                ))}
+              </select>
+              <input
+                required
+                value={rt}
+                onChange={(e) => setRt(e.target.value.replace(/\D/g, '').slice(0, 2))}
+                placeholder="Nomor RT (contoh: 01)"
+                className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <input
+                required
+                value={pos}
+                onChange={(e) => setPos(e.target.value)}
+                placeholder="Nama Pos Kamling (contoh: Pos Utama RT 01)"
+                className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <input
+                required
+                value={koordinator}
+                onChange={(e) => setKoordinator(e.target.value)}
+                placeholder="Nama Koordinator Regu"
+                className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <input
+                value={jam}
+                onChange={(e) => setJam(e.target.value)}
+                placeholder="Jam jaga (contoh: 22:00 - 04:00 WIB)"
+                className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <input
+                required
+                value={anggota}
+                onChange={(e) => setAnggota(e.target.value)}
+                placeholder="Daftar anggota (pisahkan dengan koma)"
+                className="md:col-span-2 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <div className="md:col-span-2 flex justify-end">
+                <button
+                  type="submit"
+                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold"
+                >
+                  Simpan Jadwal
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="flex flex-wrap gap-2">
+            {['semua', ...HARI_OPTIONS].map((h) => (
+              <button
+                key={h}
+                onClick={() => setFilterHari(h)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize transition-colors border ${
+                  filterHari === h
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                {h}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filtered.length === 0 && (
+              <div className="md:col-span-2 bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">
+                Belum ada jadwal ronda untuk hari ini.
+              </div>
+            )}
+            {filtered.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-200 transition-colors"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      <Moon className="w-3.5 h-3.5" /> {item.hari}
+                    </span>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                      RT {item.rt}
+                    </span>
+                  </div>
+                  {isAdmin && (
+                    <button
+                      onClick={() => onDelete(item.id)}
+                      className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                      title="Hapus jadwal"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+                <h3 className="font-bold text-slate-900 mt-3">{item.pos}</h3>
+                <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" /> {item.jam}
+                </p>
+                <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-sm">
+                  <p className="text-slate-700">
+                    <span className="text-xs text-slate-500">Koordinator:</span>{' '}
+                    <strong className="text-slate-900">{item.koordinator}</strong>
+                  </p>
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    <span className="text-slate-500 font-medium">Anggota:</span> {item.anggota}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -2700,195 +3207,6 @@ function SettingsView({ user, settings, theme, onToggleTheme, onSave, onExportBa
   );
 }
 
-// --- HALAMAN JADWAL RONDA MALAM ---
-const HARI_OPTIONS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
-
-function JadwalRondaView({ user, items, onAdd, onDelete }) {
-  const [filterHari, setFilterHari] = useState('semua');
-  const [showForm, setShowForm] = useState(false);
-
-  const [hari, setHari] = useState('Senin');
-  const [rt, setRt] = useState('01');
-  const [pos, setPos] = useState('');
-  const [koordinator, setKoordinator] = useState('');
-  const [anggota, setAnggota] = useState('');
-  const [jam, setJam] = useState('22:00 - 04:00 WIB');
-
-  const isAdmin = user.role === 'admin';
-
-  const filtered = useMemo(() => {
-    if (filterHari === 'semua') return items;
-    return items.filter((i) => i.hari === filterHari);
-  }, [items, filterHari]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!pos.trim() || !koordinator.trim()) return;
-    onAdd({
-      id: `rnd-${Date.now()}`,
-      hari,
-      rt: rt.padStart(2, '0'),
-      pos: pos.trim(),
-      koordinator: koordinator.trim(),
-      anggota: anggota.trim(),
-      jam: jam.trim() || '22:00 - 04:00 WIB',
-    });
-    setPos('');
-    setKoordinator('');
-    setAnggota('');
-    setShowForm(false);
-  };
-
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-2xl font-bold text-slate-900">Jadwal Ronda Malam</h2>
-          <p className="text-sm text-slate-500 mt-1">
-            Daftar petugas jaga keamanan lingkungan per hari dan wilayah RT.
-          </p>
-        </div>
-        {isAdmin && (
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
-          >
-            <Plus className="w-4 h-4" />
-            {showForm ? 'Tutup Form' : 'Tambah Jadwal'}
-          </button>
-        )}
-      </div>
-
-      {isAdmin && showForm && (
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-3.5"
-        >
-          <h3 className="md:col-span-2 font-semibold text-sm text-slate-800">
-            Tambah Jadwal Ronda Baru (Admin)
-          </h3>
-          <select
-            value={hari}
-            onChange={(e) => setHari(e.target.value)}
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          >
-            {HARI_OPTIONS.map((h) => (
-              <option key={h} value={h}>
-                {h}
-              </option>
-            ))}
-          </select>
-          <input
-            required
-            value={rt}
-            onChange={(e) => setRt(e.target.value.replace(/\D/g, '').slice(0, 2))}
-            placeholder="Nomor RT (contoh: 01)"
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
-          <input
-            required
-            value={pos}
-            onChange={(e) => setPos(e.target.value)}
-            placeholder="Nama Pos Kamling (contoh: Pos Utama RT 01)"
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
-          <input
-            required
-            value={koordinator}
-            onChange={(e) => setKoordinator(e.target.value)}
-            placeholder="Nama Koordinator Regu"
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
-          <input
-            value={jam}
-            onChange={(e) => setJam(e.target.value)}
-            placeholder="Jam jaga (contoh: 22:00 - 04:00 WIB)"
-            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
-          <input
-            required
-            value={anggota}
-            onChange={(e) => setAnggota(e.target.value)}
-            placeholder="Daftar anggota (pisahkan dengan koma)"
-            className="md:col-span-2 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
-          <div className="md:col-span-2 flex justify-end">
-            <button
-              type="submit"
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold"
-            >
-              Simpan Jadwal
-            </button>
-          </div>
-        </form>
-      )}
-
-      <div className="flex flex-wrap gap-2">
-        {['semua', ...HARI_OPTIONS].map((h) => (
-          <button
-            key={h}
-            onClick={() => setFilterHari(h)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize transition-colors border ${
-              filterHari === h
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            {h}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filtered.length === 0 && (
-          <div className="md:col-span-2 bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">
-            Belum ada jadwal ronda untuk hari ini.
-          </div>
-        )}
-        {filtered.map((item) => (
-          <div
-            key={item.id}
-            className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-200 transition-colors"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  <Moon className="w-3.5 h-3.5" /> {item.hari}
-                </span>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
-                  RT {item.rt}
-                </span>
-              </div>
-              {isAdmin && (
-                <button
-                  onClick={() => onDelete(item.id)}
-                  className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
-                  title="Hapus jadwal"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-            <h3 className="font-bold text-slate-900 mt-3">{item.pos}</h3>
-            <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" /> {item.jam}
-            </p>
-            <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-sm">
-              <p className="text-slate-700">
-                <span className="text-xs text-slate-500">Koordinator:</span>{' '}
-                <strong className="text-slate-900">{item.koordinator}</strong>
-              </p>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                <span className="text-slate-500 font-medium">Anggota:</span> {item.anggota}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // --- HALAMAN DATA PENGURUS RW & RT ---
 function PengurusView({ user, settings, items, onAdd, onDelete }) {
   const [filterTingkat, setFilterTingkat] = useState('semua');
@@ -3087,6 +3405,580 @@ function PengurusView({ user, settings, items, onAdd, onDelete }) {
             </div>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+// --- HALAMAN SURAT PENGANTAR RT/RW OTOMATIS ---
+function SuratPengantarView({ user, items, settings, pengurusList = [], onAdd, onUpdateStatus, onDelete }) {
+  const [showForm, setShowForm] = useState(false);
+  const [previewItem, setPreviewItem] = useState(null);
+
+  const [nama, setNama] = useState(user.name || '');
+  const [nik, setNik] = useState('');
+  const [tempatTglLahir, setTempatTglLahir] = useState('');
+  const [jenisKelamin, setJenisKelamin] = useState('Laki-laki');
+  const [alamat, setAlamat] = useState('');
+  const [rt, setRt] = useState(user.rt === '00' ? '01' : user.rt || '01');
+  const [keperluan, setKeperluan] = useState('Surat Keterangan Domisili');
+
+  const ketuaRWName = useMemo(() => {
+    const found = pengurusList.find(
+      (p) =>
+        p.tingkat === 'RW' &&
+        (p.jabatan || '').toLowerCase().includes('ketua')
+    );
+    return found ? found.nama : settings.ketuaRW;
+  }, [pengurusList, settings.ketuaRW]);
+  const isAdmin = user.role === 'admin';
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!nama.trim() || !keperluan.trim()) return;
+    const urutan = String(items.length + 1).padStart(3, '0');
+    const now = new Date();
+    const romanMonths = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+    const nomorSurat = `${urutan}/${(settings.rwName || 'RW09').replace(/\s+/g, '')}/${romanMonths[now.getMonth()]}/${now.getFullYear()}`;
+    onAdd({
+      id: `srt-${Date.now()}`,
+      nomorSurat,
+      nama: nama.trim(),
+      nik: nik.trim() || '-',
+      tempatTglLahir: tempatTglLahir.trim() || '-',
+      jenisKelamin,
+      alamat: alamat.trim() || `RT ${rt.padStart(2, '0')} / ${settings.rwName}`,
+      keperluan: keperluan.trim(),
+      rt: rt.padStart(2, '0'),
+      status: isAdmin ? 'disetujui' : 'menunggu',
+      createdAt: Date.now(),
+    });
+    setNik('');
+    setTempatTglLahir('');
+    setAlamat('');
+    setShowForm(false);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900">Surat Pengantar RT/RW</h2>
+          <p className="text-sm text-slate-500 mt-1">
+            Ajukan surat pengantar secara otomatis dan cetak langsung dalam format resmi.
+          </p>
+        </div>
+        <button
+          onClick={() => setShowForm(!showForm)}
+          className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
+        >
+          <Plus className="w-4 h-4" />
+          {showForm ? 'Tutup Form' : 'Buat Pengajuan Surat'}
+        </button>
+      </div>
+
+      {showForm && (
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-3.5"
+        >
+          <h3 className="md:col-span-2 font-semibold text-sm text-slate-800">
+            Formulir Pengajuan Surat Pengantar
+          </h3>
+          <input
+            required
+            value={nama}
+            onChange={(e) => setNama(e.target.value)}
+            placeholder="Nama lengkap sesuai KTP"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <input
+            required
+            value={nik}
+            onChange={(e) => setNik(e.target.value.replace(/\D/g, '').slice(0, 16))}
+            placeholder="NIK (16 digit angka)"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <input
+            required
+            value={tempatTglLahir}
+            onChange={(e) => setTempatTglLahir(e.target.value)}
+            placeholder="Tempat, Tanggal Lahir (cth: Surakarta, 12 Mei 1990)"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <select
+            value={jenisKelamin}
+            onChange={(e) => setJenisKelamin(e.target.value)}
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+          <input
+            required
+            value={alamat}
+            onChange={(e) => setAlamat(e.target.value)}
+            placeholder="Alamat lengkap (Jalan/Gang/No. Rumah)"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <input
+            required
+            value={rt}
+            onChange={(e) => setRt(e.target.value.replace(/\D/g, '').slice(0, 2))}
+            placeholder="RT (01)"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <input
+            required
+            value={keperluan}
+            onChange={(e) => setKeperluan(e.target.value)}
+            placeholder="Keperluan (cth: Domisili, KTP, SKCK, Usaha)"
+            className="md:col-span-2 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <div className="md:col-span-2 flex justify-end">
+            <button
+              type="submit"
+              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold"
+            >
+              Simpan Pengajuan
+            </button>
+          </div>
+        </form>
+      )}
+
+      <div className="space-y-3">
+        {items.length === 0 && (
+          <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">
+            Belum ada pengajuan surat pengantar.
+          </div>
+        )}
+        {items.map((item) => (
+          <div
+            key={item.id}
+            className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4"
+          >
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-lg">
+                  {item.nomorSurat}
+                </span>
+                <span
+                  className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
+                    item.status === 'disetujui'
+                      ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                      : 'bg-amber-100 text-amber-800 border-amber-200'
+                  }`}
+                >
+                  {item.status === 'disetujui' ? 'Disetujui' : 'Menunggu'}
+                </span>
+              </div>
+              <h3 className="font-bold text-slate-900 mt-2">{item.keperluan}</h3>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Pemohon: <strong>{item.nama}</strong> • RT {item.rt} • {formatTanggal(item.createdAt)}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {isAdmin && item.status !== 'disetujui' && (
+                <button
+                  onClick={() => onUpdateStatus(item.id, 'disetujui')}
+                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold"
+                >
+                  Setujui
+                </button>
+              )}
+              <button
+                onClick={() => setPreviewItem(item)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold"
+              >
+                <Printer className="w-3.5 h-3.5" /> Lihat & Cetak
+              </button>
+              {isAdmin && (
+                <button
+                  onClick={() => onDelete(item.id)}
+                  className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Modal Pratinjau & Cetak Surat Resmi */}
+      {previewItem && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div className="px-6 py-3.5 border-b border-slate-200 flex items-center justify-between print:hidden">
+              <h3 className="font-bold text-slate-900">Pratinjau Surat Pengantar</h3>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold"
+                >
+                  <Printer className="w-4 h-4" /> Cetak / PDF
+                </button>
+                <button
+                  onClick={() => setPreviewItem(null)}
+                  className="p-1.5 text-slate-500 hover:bg-slate-100 rounded-xl"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-8 overflow-y-auto text-slate-900 space-y-5 font-serif">
+              <div className="text-center border-b-2 border-slate-900 pb-4">
+                <p className="text-sm font-bold uppercase tracking-wide">
+                  RUKUN TETANGGA {previewItem.rt} / RUKUN WARGA {settings.rwName.replace(/\D/g, '') || '09'}
+                </p>
+                <p className="text-base font-bold uppercase">
+                  KELURAHAN {settings.kelurahan} - {settings.kota}
+                </p>
+                <p className="text-xs mt-1 text-slate-600">{settings.alamatBalai}</p>
+              </div>
+
+              <div className="text-center">
+                <h4 className="font-bold underline uppercase text-base">SURAT PENGANTAR</h4>
+                <p className="text-xs mt-0.5">Nomor: {previewItem.nomorSurat}</p>
+              </div>
+
+              <p className="text-sm leading-relaxed">
+                Yang bertanda tangan di bawah ini Pengurus RT {previewItem.rt} / {settings.rwName},
+                Kelurahan {settings.kelurahan}, {settings.kota}, dengan ini menerangkan bahwa:
+              </p>
+
+              <table className="w-full text-sm">
+                <tbody>
+                  <tr>
+                    <td className="py-1 w-44">Nama Lengkap</td>
+                    <td className="py-1">: <strong>{previewItem.nama}</strong></td>
+                  </tr>
+                  <tr>
+                    <td className="py-1">NIK</td>
+                    <td className="py-1">: {previewItem.nik}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1">Tempat / Tgl Lahir</td>
+                    <td className="py-1">: {previewItem.tempatTglLahir}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1">Jenis Kelamin</td>
+                    <td className="py-1">: {previewItem.jenisKelamin}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1">Alamat</td>
+                    <td className="py-1">: {previewItem.alamat}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-1">Keperluan</td>
+                    <td className="py-1">: <strong>{previewItem.keperluan}</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p className="text-sm leading-relaxed">
+                Demikian surat pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan
+                sebagaimana mestinya.
+              </p>
+
+              <div className="flex justify-end pt-6">
+                <div className="text-center text-sm">
+                  <p>
+                    {settings.kota}, {formatTanggal(previewItem.createdAt)}
+                  </p>
+                  <p className="mt-1">Mengetahui, Ketua {settings.rwName}</p>
+                  <div className="h-16" />
+                  <p className="font-bold underline">{ketuaRWName}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// --- HALAMAN LAPORAN KEUANGAN KAS MASUK & KELUAR + GRAFIK ---
+function KeuanganView({ user, items, onAdd, onDelete }) {
+  const [filterJenis, setFilterJenis] = useState('semua');
+  const [showForm, setShowForm] = useState(false);
+
+  const [tanggal, setTanggal] = useState(new Date().toISOString().slice(0, 10));
+  const [jenis, setJenis] = useState('masuk');
+  const [kategori, setKategori] = useState('Iuran Kas RT');
+  const [keterangan, setKeterangan] = useState('');
+  const [nominal, setNominal] = useState('');
+
+  const isAdmin = user.role === 'admin';
+
+  const summary = useMemo(() => {
+    const totalMasuk = items
+      .filter((i) => i.jenis === 'masuk')
+      .reduce((acc, i) => acc + Number(i.nominal || 0), 0);
+    const totalKeluar = items
+      .filter((i) => i.jenis === 'keluar')
+      .reduce((acc, i) => acc + Number(i.nominal || 0), 0);
+    return { totalMasuk, totalKeluar, saldo: totalMasuk - totalKeluar };
+  }, [items]);
+
+  // Agregasi per bulan untuk grafik SVG
+  const chartData = useMemo(() => {
+    const map = {};
+    items.forEach((i) => {
+      const key = i.bulan || i.tanggal.slice(0, 7);
+      if (!map[key]) map[key] = { label: key, masuk: 0, keluar: 0 };
+      if (i.jenis === 'masuk') map[key].masuk += Number(i.nominal || 0);
+      else map[key].keluar += Number(i.nominal || 0);
+    });
+    return Object.values(map);
+  }, [items]);
+
+  const maxVal = useMemo(() => {
+    let m = 1000000;
+    chartData.forEach((d) => {
+      if (d.masuk > m) m = d.masuk;
+      if (d.keluar > m) m = d.keluar;
+    });
+    return m;
+  }, [chartData]);
+
+  const filtered = useMemo(() => {
+    if (filterJenis === 'semua') return items;
+    return items.filter((i) => i.jenis === filterJenis);
+  }, [items, filterJenis]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const angka = Number(nominal);
+    if (!angka || angka <= 0) return;
+    const bulanNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const d = new Date(tanggal + 'T00:00:00');
+    const bulanLabel = `${bulanNames[d.getMonth()]} ${d.getFullYear()}`;
+    onAdd({
+      id: `keu-${Date.now()}`,
+      tanggal,
+      bulan: bulanLabel,
+      jenis,
+      kategori: kategori.trim() || 'Lainnya',
+      keterangan: keterangan.trim() || '-',
+      nominal: angka,
+    });
+    setKeterangan('');
+    setNominal('');
+    setShowForm(false);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900">Laporan Kas & Keuangan</h2>
+          <p className="text-sm text-slate-500 mt-1">
+            Transparansi arus kas masuk & keluar beserta grafik perbandingan bulanan.
+          </p>
+        </div>
+        {isAdmin && (
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            {showForm ? 'Tutup Form' : 'Catat Transaksi'}
+          </button>
+        )}
+      </div>
+
+      {/* Ringkasan Saldo */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+            <TrendingUp className="w-4 h-4 text-emerald-600" /> Total Pemasukan
+          </p>
+          <p className="text-xl font-bold text-emerald-700 mt-1.5">
+            {formatRupiah(summary.totalMasuk)}
+          </p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+            <TrendingDown className="w-4 h-4 text-rose-600" /> Total Pengeluaran
+          </p>
+          <p className="text-xl font-bold text-rose-600 mt-1.5">
+            {formatRupiah(summary.totalKeluar)}
+          </p>
+        </div>
+        <div className="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
+          <p className="text-xs font-medium text-slate-300 flex items-center gap-1.5">
+            <Wallet className="w-4 h-4 text-emerald-400" /> Saldo Kas Saat Ini
+          </p>
+          <p className="text-xl font-bold mt-1.5">{formatRupiah(summary.saldo)}</p>
+        </div>
+      </div>
+
+      {/* Grafik Perbandingan Kas Masuk vs Keluar */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 className="font-bold text-slate-900 text-sm">Grafik Kas Masuk vs Keluar</h3>
+          <div className="flex items-center gap-4 text-xs font-medium text-slate-600">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded bg-emerald-500 inline-block" /> Kas Masuk
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded bg-rose-500 inline-block" /> Kas Keluar
+            </span>
+          </div>
+        </div>
+        {chartData.length === 0 ? (
+          <p className="text-sm text-slate-500 text-center py-8">Belum ada data grafik.</p>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 items-end h-48 pt-6 border-b border-slate-200">
+            {chartData.map((d) => (
+              <div key={d.label} className="flex flex-col items-center h-full justify-end">
+                <div className="flex items-end gap-2 w-full justify-center h-36">
+                  <div
+                    className="w-7 sm:w-9 bg-emerald-500 hover:bg-emerald-600 rounded-t-lg transition-all"
+                    style={{ height: `${Math.max((d.masuk / maxVal) * 100, 4)}%` }}
+                    title={`Masuk: ${formatRupiah(d.masuk)}`}
+                  />
+                  <div
+                    className="w-7 sm:w-9 bg-rose-500 hover:bg-rose-600 rounded-t-lg transition-all"
+                    style={{ height: `${Math.max((d.keluar / maxVal) * 100, 4)}%` }}
+                    title={`Keluar: ${formatRupiah(d.keluar)}`}
+                  />
+                </div>
+                <span className="text-[11px] font-semibold text-slate-600 mt-2">{d.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {isAdmin && showForm && (
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-3.5"
+        >
+          <h3 className="md:col-span-2 font-semibold text-sm text-slate-800">
+            Catat Transaksi Keuangan Baru
+          </h3>
+          <input
+            type="date"
+            required
+            value={tanggal}
+            onChange={(e) => setTanggal(e.target.value)}
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <select
+            value={jenis}
+            onChange={(e) => setJenis(e.target.value)}
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <option value="masuk">Kas Masuk (Pemasukan)</option>
+            <option value="keluar">Kas Keluar (Pengeluaran)</option>
+          </select>
+          <input
+            required
+            value={kategori}
+            onChange={(e) => setKategori(e.target.value)}
+            placeholder="Kategori (cth: Iuran Kas, Kebersihan)"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <input
+            type="number"
+            required
+            min={1}
+            value={nominal}
+            onChange={(e) => setNominal(e.target.value)}
+            placeholder="Nominal (Rp)"
+            className="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <input
+            required
+            value={keterangan}
+            onChange={(e) => setKeterangan(e.target.value)}
+            placeholder="Keterangan transaksi..."
+            className="md:col-span-2 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <div className="md:col-span-2 flex justify-end">
+            <button
+              type="submit"
+              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold"
+            >
+              Simpan Transaksi
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Filter & Riwayat Transaksi */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: 'semua', label: 'Semua Transaksi' },
+            { id: 'masuk', label: 'Kas Masuk' },
+            { id: 'keluar', label: 'Kas Keluar' },
+          ].map((f) => (
+            <button
+              key={f.id}
+              onClick={() => setFilterJenis(f.id)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors border ${
+                filterJenis === f.id
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Tanggal</th>
+                  <th className="px-4 py-3 font-semibold">Kategori</th>
+                  <th className="px-4 py-3 font-semibold">Keterangan</th>
+                  <th className="px-4 py-3 font-semibold text-right">Nominal</th>
+                  {isAdmin && <th className="px-4 py-3 font-semibold text-center">Aksi</th>}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {filtered.map((item) => (
+                  <tr key={item.id} className="hover:bg-slate-50/80">
+                    <td className="px-4 py-3 whitespace-nowrap text-xs text-slate-600">
+                      {item.tanggal}
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap font-semibold text-slate-800">
+                      {item.kategori}
+                    </td>
+                    <td className="px-4 py-3 text-slate-600 text-xs">{item.keterangan}</td>
+                    <td
+                      className={`px-4 py-3 text-right font-bold whitespace-nowrap ${
+                        item.jenis === 'masuk' ? 'text-emerald-700' : 'text-rose-600'
+                      }`}
+                    >
+                      {item.jenis === 'masuk' ? '+' : '-'} {formatRupiah(item.nominal)}
+                    </td>
+                    {isAdmin && (
+                      <td className="px-4 py-3 text-center">
+                        <button
+                          onClick={() => onDelete(item.id)}
+                          className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   );
